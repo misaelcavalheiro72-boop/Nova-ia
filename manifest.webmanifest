@@ -1,0 +1,19 @@
+{
+  "name": "NOVA IA — Central Multiagente",
+  "short_name": "NOVA IA",
+  "description": "Sua central pessoal de inteligência artificial",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d18",
+  "theme_color": "#090d18",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

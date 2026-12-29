@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="NOVA IA — sua central pessoal multiagente">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>NOVA IA</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><div><b>NOVA IA</b><small>Central multiagente</small></div></div>
+      <button class="nav active" data-view="home">⌂ <span>Visão geral</span></button>
+      <button class="nav" data-view="agents">✧ <span>Agentes</span></button>
+      <button class="nav" data-view="tasks">▤ <span>Tarefas</span></button>
+      <button class="nav" data-view="security">♢ <span>Autorizações</span></button>
+      <button class="nav" data-view="settings">⚙ <span>Conexões</span></button>
+      <div class="side-bottom"><span class="dot"></span> Ambiente local<br><small>APIs ainda não conectadas</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+        <div><span class="eyebrow">CENTRAL DE COMANDO</span><h1 id="pageTitle">Visão geral</h1></div>
+        <div class="avatar">N</div>
+      </header>
+
+      <section class="view active" id="home">
+        <div class="hero">
+          <div class="hero-copy"><span class="pill"><i></i> SISTEMA INICIALIZADO</span>
+            <h2>Olá. Eu sou o <em>NOVA CORE.</em></h2>
+            <p>Sua central para organizar agentes, planejar tarefas e criar conteúdo. As integrações externas serão ativadas quando você configurar as conexões.</p>
+          </div>
+          <div class="orb"><div class="orb-core">✦</div></div>
+        </div>
+        <div class="stats">
+          <article class="stat"><small>AGENTES</small><strong>5</strong><span>Perfis configurados</span></article>
+          <article class="stat"><small>TAREFAS</small><strong id="taskCount">0</strong><span>Salvas neste aparelho</span></article>
+          <article class="stat"><small>CONEXÕES IA</small><strong>0</strong><span>Aguardando configuração</span></article>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">ESPAÇO DE TRABALHO</span><h3>Central de comando</h3></div><span class="status">● Local</span></div>
+        <div class="workspace">
+          <div class="chat-panel">
+            <div class="panel-head"><div class="agent-icon">✦</div><div><b>NOVA CORE</b><small>Coordenador principal · modo local</small></div><span class="tag">ONLINE LOCAL</span></div>
+            <div class="chat-log" id="chatLog">
+              <div class="message assistant"><b>NOVA CORE</b><p>Estou pronto para organizar suas ideias. Ainda não tenho uma IA externa conectada, mas posso registrar tarefas e preparar seu fluxo de trabalho.</p></div>
+            </div>
+            <form id="chatForm" class="composer">
+              <textarea id="chatInput" rows="1" placeholder="Digite sua ordem para o NOVA CORE..." aria-label="Mensagem"></textarea>
+              <button type="button" class="mic-btn" id="micBtn" title="Falar">🎙</button>
+              <button class="send-btn" type="submit" aria-label="Enviar">➤</button>
+            </form>
+            <div class="hint" id="voiceHint">Enter para enviar · microfone depende do suporte do navegador</div>
+          </div>
+          <div class="right-column">
+            <div class="panel">
+              <div class="panel-head"><b>Agentes especializados</b><button class="text-btn" data-goto="agents">Ver todos →</button></div>
+              <div id="miniAgents" class="mini-agents"></div>
+            </div>
+            <div class="panel quick-panel"><b>Atalhos</b>
+              <button class="quick" id="newTaskBtn">＋ Criar tarefa</button>
+              <button class="quick" data-goto="security">♢ Ver autorizações pendentes</button>
+              <button class="quick" data-goto="settings">⚙ Configurar conexões</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="agents">
+        <div class="section-head"><div><span class="eyebrow">EQUIPE</span><h3>Agentes especializados</h3></div></div>
+        <p class="muted intro">Os perfis abaixo definem responsabilidades. Um agente só usa modelos externos depois que a conexão correspondente estiver configurada.</p>
+        <div class="agent-grid" id="agentGrid"></div>
+      </section>
+
+      <section class="view" id="tasks">
+        <div class="section-head"><div><span class="eyebrow">ACOMPANHAMENTO</span><h3>Minhas tarefas</h3></div><button class="primary-btn" id="newTaskBtn2">＋ Nova tarefa</button></div>
+        <div class="panel">
+          <div class="task-form" id="taskForm">
+            <input id="taskTitle" placeholder="Ex.: Criar roteiro para vídeo sobre..." maxlength="160">
+            <select id="taskAgent"><option>NOVA CORE</option><option>NOVA RESEARCH</option><option>NOVA CREATIVE</option><option>NOVA ANALYST</option><option>NOVA GPT</option><option>NOVA CLAUDE</option></select>
+            <button class="primary-btn" id="saveTask">Adicionar</button>
+          </div>
+          <div id="taskList" class="task-list"></div>
+          <div id="emptyTasks" class="empty">Nenhuma tarefa cadastrada ainda.</div>
+        </div>
+      </section>
+
+      <section class="view" id="security">
+        <div class="section-head"><div><span class="eyebrow">CONTROLE DO USUÁRIO</span><h3>Autorizações e segurança</h3></div></div>
+        <div class="security-banner"><span>♢</span><div><b>Você mantém o controle.</b><p>Nesta versão, nenhuma publicação, envio, compra ou ação externa é executada. O app não acessa suas fotos, arquivos ou aplicativos bancários.</p></div></div>
+        <div class="panel">
+          <h3>Regras de autorização</h3>
+          <div class="rule"><span>Publicar vídeos ou conteúdo</span><b class="blocked">Bloqueado até aprovação</b></div>
+          <div class="rule"><span>Acessar fotos e arquivos</span><b class="blocked">Sem permissão</b></div>
+          <div class="rule"><span>Enviar mensagens ou formulários</span><b class="blocked">Exige confirmação</b></div>
+          <div class="rule"><span>Compras e operações financeiras</span><b class="blocked">Não permitido</b></div>
+          <div class="rule"><span>Registrar tarefas localmente</span><b class="allowed">Permitido</b></div>
+        </div>
+        <p class="muted small-note">A biometria ainda não está implementada. Antes de habilitar ações sensíveis, será necessário criar um backend seguro e integrar uma confirmação compatível com Android.</p>
+      </section>
+
+      <section class="view" id="settings">
+        <div class="section-head"><div><span class="eyebrow">INTEGRAÇÕES</span><h3>Conexões de inteligência artificial</h3></div></div>
+        <div class="warning"><b>Importante:</b> não cole chaves secretas nesta tela. Chaves de API não devem ficar no código ou armazenamento do navegador.</div>
+        <div class="connection-grid">
+          <article class="connection"><div class="connection-logo">◎</div><div><b>OpenAI / ChatGPT</b><p>Conexão ainda não configurada.</p><span class="tag off">DESCONECTADO</span></div></article>
+          <article class="connection"><div class="connection-logo">✳</div><div><b>Anthropic / Claude</b><p>Conexão ainda não configurada.</p><span class="tag off">DESCONECTADO</span></div></article>
+        </div>
+        <div class="panel setup-panel"><h3>Próxima etapa de integração</h3><p>Para conectar os modelos com segurança, será criado um pequeno servidor intermediário que guarda as chaves fora do aplicativo. Assim, o Android envia solicitações ao servidor sem expor suas credenciais.</p><ul><li>Configurar um backend seguro.</li><li>Adicionar as chaves nos segredos do servidor.</li><li>Testar cada provedor antes de marcar como conectado.</li></ul></div>
+      </section>
+
+      <footer> N O V A&nbsp; I A <span>·</span> Protótipo funcional local · versão 0.1</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
